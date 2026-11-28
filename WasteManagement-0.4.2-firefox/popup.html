@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Waterfox</title>
+    <script type="module" crossorigin src="/chunks/popup-BUejGZt4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/popup-oL0jrkw4.css">
+  </head>
+  <body>
+    <main id="app">
+      <header class="head">
+        <h1>Waterfox</h1>
+        <p id="status" class="status" role="status" aria-live="polite">Reading tabs…</p>
+        <p id="saved" class="saved"></p>
+      </header>
+
+      <fieldset class="group">
+        <legend>Sleep after idle time</legend>
+        <div class="radios">
+          <label><input type="radio" name="idle" value="1"> <span>1 min</span></label>
+          <label><input type="radio" name="idle" value="2"> <span>2 min</span></label>
+          <label><input type="radio" name="idle" value="3"> <span>3 min</span></label>
+          <label><input type="radio" name="idle" value="5"> <span>5 min</span></label>
+          <label><input type="radio" name="idle" value="10"> <span>10 min</span></label>
+        </div>
+      </fieldset>
+
+      <div class="group field">
+        <label for="big-tab">Big tab threshold (MB)</label>
+        <input id="big-tab" type="number" min="20" max="4000" step="10" inputmode="numeric">
+      </div>
+
+      <details class="group panel">
+        <summary>Always sleep instantly <span id="always-count" class="badge">0</span></summary>
+        <p class="note">A base domain covers all its subdomains; a specific host covers only that host and below.</p>
+        <div class="row">
+          <input id="always-input" type="text" placeholder="youtube.com" autocomplete="off" spellcheck="false">
+          <button id="always-add" type="button" class="small">Add</button>
+        </div>
+        <ul id="always-list" class="chips"></ul>
+      </details>
+
+      <div class="group field">
+        <label for="tier">Third-party scripts</label>
+        <select id="tier">
+          <option value="off">Off</option>
+          <option value="conservative">Conservative</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+        <details id="blocked-panel" class="subpanel">
+          <summary>Blocked hosts <span id="blocked-count" class="badge">0</span></summary>
+          <ul id="blocked-list" class="list scroll"></ul>
+          <p class="note">Firefox exposes no API for which requests were actually blocked, so this is the host list this tier blocks.</p>
+        </details>
+      </div>
+
+      <div class="group toggles">
+        <label class="toggle">
+          <input type="checkbox" data-key="suspendBigTabsSooner">
+          <span>Sleep big tabs sooner</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="discardPinnedTabs">
+          <span>Also sleep pinned tabs</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="lighterBackgroundTabs">
+          <span>Stretch long timers in background tabs</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="loadWhatYouSeeFirst">
+          <span>Load what you see first</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="preloadOnHover">
+          <span>Preload links on hover</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="dnsPrefetch">
+          <span>DNS prefetch (outbound DNS, off by default)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="safeMode">
+          <span>Safe mode (auto-disable broken sites)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="formProtection">
+          <span>Protect unsaved form input</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="scrollRestore">
+          <span>Restore scroll position</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="conflictDetect">
+          <span>Detect other tab suspenders</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="cookieBannerRemoval">
+          <span>Hide cookie banners</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-key="pageCleanup">
+          <span>Remove page annoyances</span>
+        </label>
+      </div>
+
+      <div class="group actions">
+        <button id="sleep-now" type="button" class="primary">Sleep 0 idle tabs now</button>
+        <button id="purge" type="button">Purge logs now</button>
+      </div>
+
+      <details id="asleep-panel" class="group panel">
+        <summary><span id="asleep-count">0 tabs slept</span></summary>
+        <ul id="asleep-list" class="list scroll"></ul>
+      </details>
+
+      <section id="site" class="group site">
+        <span id="host" class="host">—</span>
+        <button id="exempt" type="button" class="link">Never optimise this site</button>
+      </section>
+
+      <footer class="foot">No telemetry · no outbound calls</footer>
+    </main>
+  </body>
+</html>

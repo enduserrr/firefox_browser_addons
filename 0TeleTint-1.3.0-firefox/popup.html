@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>going_dark</title>
+  <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}body{color:#e8e8ea;background:#1c1c1f;width:300px;margin:0;padding:12px;font:13px/1.4 system-ui,sans-serif}h2{color:#b8b8bd;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px;font-size:12px}button{color:#e8e8ea;font:inherit;cursor:pointer;background:#3a3a40;border:1px solid #55555c;border-radius:6px;padding:5px 10px}button:hover:enabled{background:#46464d}button:disabled{opacity:.5;cursor:default}input[type=text],input:not([type]){color:#e8e8ea;font:inherit;background:#2a2a2f;border:1px solid #4a4a52;border-radius:6px;padding:5px 8px}details{margin-top:6px}summary{cursor:pointer;color:#b8b8bd}ul{margin:6px 0 0;padding:0;list-style:none}ul li{align-items:center;gap:6px;padding:3px 0;display:flex}ul li .name{text-overflow:ellipsis;white-space:nowrap;flex:1;overflow:hidden}.row{align-items:center;gap:6px;margin:6px 0;display:flex}.row input[type=text],.row input:not([type]){flex:1;min-width:0}.hint{color:#8f8f96;margin:2px 0 6px;font-size:12px}.error{color:#e07a7a;min-height:15px;margin:2px 0;font-size:12px}#current-host{color:#8f8f96;text-overflow:ellipsis;white-space:nowrap;font-size:12px;overflow:hidden}#theme-toggle{letter-spacing:.08em;text-transform:uppercase;width:100%;margin-top:14px;padding:6px 10px;font-size:12px;font-weight:600}#theme-panel{margin-top:8px}#theme-list{margin-bottom:2px}#theme-list .name{color:#8f8f96;margin-right:6px;font-size:12px}.slot-form{border:1px solid #4a4a52;border-radius:8px;margin-top:8px;padding:8px}.slot-title{color:#b8b8bd;margin-bottom:2px;font-size:12px;font-weight:600}.slot-form label{color:#b8b8bd;align-items:center;gap:4px;font-size:12px;display:inline-flex}.slot-form input{width:84px;font-family:ui-monospace,monospace}.slot-form .error{min-height:15px}</style>
+  <script type="module" crossorigin src="/chunks/popup-DiUWb21j.js"></script>
+</head>
+<body>
+  <section>
+    <div class="row">
+      <button id="ignore-btn" disabled>Ignore this site</button>
+      <span id="current-host"></span>
+    </div>
+    <details>
+      <summary>Ignored sites (<span id="ignored-count">0</span>)</summary>
+      <ul id="ignored-list"></ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>Always dark</h2>
+    <p class="hint">Darkened even if the page already looks dark. Accepts a hostname or a full URL.</p>
+    <form id="always-form" class="row">
+      <input id="always-input" placeholder="example.com">
+      <button type="submit">Add</button>
+    </form>
+    <div class="error" id="always-error"></div>
+    <details>
+      <summary>Always-dark sites (<span id="always-count">0</span>)</summary>
+      <ul id="always-list"></ul>
+    </details>
+  </section>
+
+  <section>
+    <button id="theme-toggle" aria-expanded="false" aria-controls="theme-panel">Theme</button>
+    <div id="theme-panel" hidden>
+      <p class="hint">Pick the active theme, or fill a slot below with HEX colors
+        (e.g. #2b2b2b or #2b2) and save it.</p>
+      <ul id="theme-list"></ul>
+      <div id="slot-rows"><!-- built in main.ts from the fixed slots --></div>
+    </div>
+  </section>
+
+</body>
+</html>
