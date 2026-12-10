@@ -3,17 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Waterfox</title>
-    <script type="module" crossorigin src="/chunks/popup-BUejGZt4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/popup-oL0jrkw4.css">
+    <title>Process Zapper</title>
+    <script src="/core.js" defer></script>
+    <script src="/popup.js" defer></script>
+    <link rel="stylesheet" href="/assets/popup.css">
   </head>
   <body>
     <main id="app">
       <header class="head">
-        <h1>Waterfox</h1>
+        <h1>Process Zapper</h1>
         <p id="status" class="status" role="status" aria-live="polite">Reading tabs…</p>
         <p id="saved" class="saved"></p>
       </header>
+
+      <div class="group top-actions">
+        <div class="keep-logs">
+          <span id="keep-logs-label">Keep Logs</span>
+          <button id="keep-logs" type="button" class="keep-switch" role="switch" aria-checked="true" aria-labelledby="keep-logs-label">Yes</button>
+        </div>
+        <button id="purge" type="button" class="purge">Purge logs</button>
+      </div>
 
       <fieldset class="group">
         <legend>Sleep after idle time</legend>
@@ -31,15 +40,43 @@
         <input id="big-tab" type="number" min="20" max="4000" step="10" inputmode="numeric">
       </div>
 
-      <details class="group panel">
-        <summary>Always sleep instantly <span id="always-count" class="badge">0</span></summary>
-        <p class="note">A base domain covers all its subdomains; a specific host covers only that host and below.</p>
-        <div class="row">
-          <input id="always-input" type="text" placeholder="youtube.com" autocomplete="off" spellcheck="false">
-          <button id="always-add" type="button" class="small">Add</button>
+      <section class="group sleep-list" id="yes-sleep">
+        <div class="section-title">
+          <span>Yes Sleep</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Yes Sleep" data-tip="Listed sites sleep as soon as they are idle. Saves RAM; pages may reload more often.">i</span>
         </div>
-        <ul id="always-list" class="chips"></ul>
-      </details>
+        <div class="row">
+          <button id="yes-add-site" type="button" class="small">Add this site (TLD)</button>
+        </div>
+        <div class="row">
+          <input id="yes-input" type="text" placeholder="add custom url (more specific)" autocomplete="off" spellcheck="false">
+          <button id="yes-add" type="button" class="small" aria-label="Add custom URL to Yes Sleep">+</button>
+        </div>
+        <details class="subpanel" id="yes-panel">
+          <summary>show all <span id="yes-count" class="badge">0</span></summary>
+          <ul id="yes-list" class="list scroll"></ul>
+          <button id="yes-remove-all" type="button" class="small remove-all">remove all</button>
+        </details>
+      </section>
+
+      <section class="group sleep-list" id="no-sleep">
+        <div class="section-title">
+          <span>No Sleep</span>
+          <span class="info" tabindex="0" role="img" aria-label="About No Sleep" data-tip="Listed sites are never optimized. Keeps pages intact; uses more RAM and CPU.">i</span>
+        </div>
+        <div class="row">
+          <button id="no-add-site" type="button" class="small">Add this site (TLD)</button>
+        </div>
+        <div class="row">
+          <input id="no-input" type="text" placeholder="add custom url (more specific)" autocomplete="off" spellcheck="false">
+          <button id="no-add" type="button" class="small" aria-label="Add custom URL to No Sleep">+</button>
+        </div>
+        <details class="subpanel" id="no-panel">
+          <summary>show all <span id="no-count" class="badge">0</span></summary>
+          <ul id="no-list" class="list scroll"></ul>
+          <button id="no-remove-all" type="button" class="small remove-all">remove all</button>
+        </details>
+      </section>
 
       <div class="group field">
         <label for="tier">Third-party scripts</label>
@@ -59,67 +96,73 @@
         <label class="toggle">
           <input type="checkbox" data-key="suspendBigTabsSooner">
           <span>Sleep big tabs sooner</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Sleep big tabs sooner" data-tip="Sleeps memory-heavy tabs earlier. Frees RAM sooner; big pages may reload more often.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="discardPinnedTabs">
           <span>Also sleep pinned tabs</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Also sleep pinned tabs" data-tip="Lets pinned tabs sleep too. Frees more RAM; pinned pages may reload when reopened.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="lighterBackgroundTabs">
           <span>Stretch long timers in background tabs</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Stretch long timers" data-tip="Slows long timers in hidden tabs. Uses less CPU; some background updates may lag.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="loadWhatYouSeeFirst">
           <span>Load what you see first</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Load what you see first" data-tip="Delays off-screen images and frames. Pages feel lighter; some content loads as you scroll.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="preloadOnHover">
           <span>Preload links on hover</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Preload links on hover" data-tip="Fetches a link before you click. Opens faster; uses extra data and may warm unwanted pages.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="dnsPrefetch">
           <span>DNS prefetch (outbound DNS, off by default)</span>
+          <span class="info" tabindex="0" role="img" aria-label="About DNS prefetch" data-tip="Resolves link domains early. Faster first visits; sends DNS lookups for links you may not open.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="safeMode">
           <span>Safe mode (auto-disable broken sites)</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Safe mode" data-tip="Pauses features on sites that break. Avoids broken pages; some tabs stay unoptimized.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="formProtection">
           <span>Protect unsaved form input</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Protect unsaved form input" data-tip="Keeps tabs with unsent form data awake. Prevents lost text; uses more RAM.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="scrollRestore">
           <span>Restore scroll position</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Restore scroll position" data-tip="Returns to your old scroll spot after sleep. Easier reading; may jump on changing pages.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="conflictDetect">
           <span>Detect other tab suspenders</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Detect other tab suspenders" data-tip="Looks for rival suspender add-ons. Avoids conflicts; adds a small page check.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="cookieBannerRemoval">
           <span>Hide cookie banners</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Hide cookie banners" data-tip="Hides many cookie pop-ups. Cleaner pages; some consent choices may not register.">i</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="pageCleanup">
           <span>Remove page annoyances</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Remove page annoyances" data-tip="Removes pop-ups and sticky clutter. Cleaner, lighter pages; may break some layouts.">i</span>
         </label>
       </div>
 
       <div class="group actions">
         <button id="sleep-now" type="button" class="primary">Sleep 0 idle tabs now</button>
-        <button id="purge" type="button">Purge logs now</button>
       </div>
 
       <details id="asleep-panel" class="group panel">
         <summary><span id="asleep-count">0 tabs slept</span></summary>
         <ul id="asleep-list" class="list scroll"></ul>
       </details>
-
-      <section id="site" class="group site">
-        <span id="host" class="host">—</span>
-        <button id="exempt" type="button" class="link">Never optimise this site</button>
-      </section>
 
       <footer class="foot">No telemetry · no outbound calls</footer>
     </main>

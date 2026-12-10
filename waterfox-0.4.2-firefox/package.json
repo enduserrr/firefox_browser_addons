@@ -1,0 +1,12 @@
+{
+  "name": "process-zapper-extension-tests",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Test harness for the built Process Zapper extension files",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.9"
+  }
+}
