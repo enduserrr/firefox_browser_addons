@@ -17,3 +17,11 @@ ENTRY: retroactively add QUESTBOOK lineage/logs for both built extensions, renam
 session references.
 
 STATUS: done. Rename and logs committed on `main`; not pushed.
+
+## 2026-12-10 — history sanitize (NoSleepHermes)
+
+ENTRY: this repo is public, so make git history carry no personal identity.
+
+STATUS: done. Every commit was rewritten to the account noreply identity with
+UTC timestamps and the history force-pushed; stale hash references were
+replaced with version references beforehand.
