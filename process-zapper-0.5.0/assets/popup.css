@@ -1,8 +1,8 @@
 :root {
     color-scheme: light dark;
-    --deep: #03045e;
+    --deep: #2C2B3C;
     --blue: #0077b6;
-    --cyan: #00b4d8;
+    --cyan: #1D839A;
     --sky: #90e0ef;
     --pale: #caf0f8;
     --white: #fff;
@@ -12,11 +12,11 @@
     --muted: var(--blue);
     --border: var(--sky);
     --accent: var(--cyan);
-    --accent-fg: var(--deep);
+    --accent-fg: #fff;
     --accent-soft: var(--pale);
-    --keep-on: #03045E;
+    --keep-on: #2C2B3C;
     --keep-off: #ACACAC;
-    --purge: #780606
+    --purge: #A71D31
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,7 +27,7 @@
         --muted: var(--sky);
         --border: var(--blue);
         --accent: var(--cyan);
-        --accent-fg: var(--deep);
+        --accent-fg: #fff;
         --accent-soft: #052a63
     }
 }
@@ -139,8 +139,8 @@ button.purge {
 }
 
 button.purge:hover:not(:disabled) {
-    border-color: #9d0808;
-    background: #9d0808
+    border-color: #8f1829;
+    background: #8f1829
 }
 
 .radios {
@@ -243,6 +243,11 @@ details.subpanel {
     display: flex
 }
 
+.section-title .title-action {
+    margin-left: auto;
+    white-space: nowrap
+}
+
 .info {
     width: 15px;
     height: 15px;
@@ -272,7 +277,7 @@ details.subpanel {
     max-width: 250px;
     color: #fff;
     z-index: 50;
-    background: #03045E;
+    background: #2C2B3C;
     border-radius: 6px;
     box-shadow: 0 2px 10px #0004;
     padding: 6px 8px;

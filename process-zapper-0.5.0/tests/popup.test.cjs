@@ -167,6 +167,19 @@ test('both sleep lists have titles, info tooltips, add controls and remove-all',
     assert.match(document.getElementById('no-sleep').textContent, /No Sleep/);
 });
 
+test('Add this site (TLD) sits right-aligned in each sleep-list title row', async () => {
+    const { document } = await mount();
+    for (const prefix of ['yes', 'no']) {
+        const section = document.getElementById(`${prefix}-sleep`);
+        const title = section.querySelector('.section-title');
+        const addSite = document.getElementById(`${prefix}-add-site`);
+        assert.ok(addSite.parentElement === title, `${prefix}-add-site should be in the title row`);
+        assert.ok(addSite.classList.contains('title-action'));
+        assert.ok(title.lastElementChild === addSite, `${prefix}-add-site should be rightmost`);
+        assert.equal(section.querySelectorAll('.row').length, 1, `${prefix} should only keep the custom URL row`);
+    }
+});
+
 test('custom URLs and Add this site (TLD) populate the right list', async () => {
     const { document, browser } = await mount();
     setValue(document, 'yes-input', 'https://Sub.Example.com/some/path');
@@ -246,9 +259,13 @@ test('every settings toggle has an info icon with a concise tooltip', async () =
     }
 });
 
-test('popup CSS uses the requested Keep Logs and purge colors', () => {
+test('popup CSS uses the requested palette', () => {
     const css = fs.readFileSync(path.join(ROOT, 'assets', 'popup.css'), 'utf8');
-    assert.match(css, /#03045[eE]/);
-    assert.match(css, /#ACACAC/i);
-    assert.match(css, /#780606/i);
+    assert.match(css, /--purge:\s*#A71D31/i);
+    assert.match(css, /--deep:\s*#2C2B3C/i);
+    assert.match(css, /--keep-on:\s*#2C2B3C/i);
+    assert.match(css, /--cyan:\s*#1D839A/i);
+    assert.doesNotMatch(css, /#780606/i);
+    assert.doesNotMatch(css, /#03045[eE]/);
+    assert.doesNotMatch(css, /#00b4d8/i);
 });

@@ -17,8 +17,8 @@ add-on active and zero errors; `web-ext lint` 0 errors; no-outbound audit PASS.
 Feature work committed as `7bdc7d1` on `main`; not pushed.
 
 Changes:
-- Keep Logs Yes/No switch (`#03045E` / `#ACACAC`) beside a dark-red Purge logs
-  button (`#780606`) under the stats line.
+- Keep Logs Yes/No switch (`#2C2B3C` / `#ACACAC`) beside a dark-red Purge logs
+  button (`#A71D31`) under the stats line.
 - Purge clears logs, sleeping-site state, tabs-slept/RAM counters, and the
   blocked-host list view.
 - Yes Sleep / No Sleep sections with Add this site (TLD), custom URL + button,
@@ -30,3 +30,15 @@ Open:
 - Port the 0.5.0 changes back to the WXT source in `~/git/waterfox` if
   source/build parity is wanted; the built artifact is currently ahead.
 - User to try the build on their laptop (Firefox / LibreWolf).
+
+## 2026-12-10 — sleep-list layout and palette (NoSleepHermes)
+
+ENTRY: move "Add this site (TLD)" into the Yes Sleep and No Sleep title rows,
+right-aligned; replace the dark-red, dark-blue, and light-blue backgrounds with
+`#A71D31`, `#2C2B3C`, and `#1D839A`.
+
+STATUS: done. Both buttons now sit in their section title rows, vertically
+centered and right-aligned. Palette: purge `#A71D31`, dark blue/Keep Logs/
+tooltips `#2C2B3C`, primary/accent `#1D839A`; primary text set to white for
+contrast. 25 unit tests pass; Firefox 161 E2E passes (layout, computed colors,
+behavior) with 0 failures. Committed on `main`; not pushed.
