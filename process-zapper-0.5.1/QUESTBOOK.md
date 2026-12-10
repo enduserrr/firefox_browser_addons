@@ -14,7 +14,7 @@ and No Sleep list management, and per-setting info tooltips.
 
 STATUS: v0.5.0 complete. 24 unit tests pass; real Firefox 161 E2E passed with the
 add-on active and zero errors; `web-ext lint` 0 errors; no-outbound audit PASS.
-Feature work committed as `7bdc7d1` on `main`; not pushed.
+Shipped as v0.5.0 on `main`.
 
 Changes:
 - Keep Logs Yes/No switch (`#2C2B3C` / `#ACACAC`) beside a dark-red Purge logs
@@ -41,7 +41,7 @@ STATUS: done. Both buttons now sit in their section title rows, vertically
 centered and right-aligned. Palette: purge `#A71D31`, dark blue/Keep Logs/
 tooltips `#2C2B3C`, primary/accent `#1D839A`; primary text set to white for
 contrast. 25 unit tests pass; Firefox 161 E2E passes (layout, computed colors,
-behavior) with 0 failures. Committed as `59b5d48` on `main`; not pushed.
+behavior) with 0 failures. Shipped on `main` in the v0.5.0 series.
 
 ## 2026-12-10 — Hermes-style dark restyle (NoSleepHermes)
 
