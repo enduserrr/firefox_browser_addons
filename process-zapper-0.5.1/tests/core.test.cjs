@@ -60,6 +60,8 @@ test('sanitizeSettings keeps known values, drops unknown keys and clamps numbers
 test('mergeSettings fills defaults for missing values', () => {
     const merged = core.mergeSettings({ keepLogs: false });
     assert.equal(merged.keepLogs, false);
+    assert.equal(core.mergeSettings(null).keepLogs, false);
+    assert.equal(core.mergeSettings({}).keepLogs, false);
     assert.equal(merged.idleMinutes, core.DEFAULT_SETTINGS.idleMinutes);
     assert.deepEqual(merged.exemptDomains, []);
     assert.deepEqual(merged.alwaysSleepDomains, []);

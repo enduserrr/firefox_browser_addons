@@ -114,7 +114,7 @@ var background = (function() {
             exemptDomains: [],
             alwaysSleepDomains: [],
             discardPinnedTabs: !0,
-            keepLogs: !0
+            keepLogs: !1
         },
         ne = e => ee.includes(e) ? e : te,
         re = 1,

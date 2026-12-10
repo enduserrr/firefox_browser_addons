@@ -17,10 +17,10 @@
       </header>
 
       <div class="group top-actions">
-        <div class="keep-logs">
+        <label class="keep-logs" for="keep-logs">
+          <input type="checkbox" id="keep-logs">
           <span id="keep-logs-label">Keep Logs</span>
-          <button id="keep-logs" type="button" class="keep-switch" role="switch" aria-checked="true" aria-labelledby="keep-logs-label">Yes</button>
-        </div>
+        </label>
         <button id="purge" type="button" class="purge">Purge logs</button>
       </div>
 
@@ -43,7 +43,7 @@
       <section class="group sleep-list" id="yes-sleep">
         <div class="section-title">
           <span>Yes Sleep</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Yes Sleep" data-tip="Listed sites sleep as soon as they are idle. Saves RAM; pages may reload more often.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Yes Sleep" data-tip="Listed sites sleep as soon as they are idle. Saves RAM; pages may reload more often.">𝓲</span>
           <button id="yes-add-site" type="button" class="small title-action">Add this site (TLD)</button>
         </div>
         <div class="row">
@@ -60,7 +60,7 @@
       <section class="group sleep-list" id="no-sleep">
         <div class="section-title">
           <span>No Sleep</span>
-          <span class="info" tabindex="0" role="img" aria-label="About No Sleep" data-tip="Listed sites are never optimized. Keeps pages intact; uses more RAM and CPU.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About No Sleep" data-tip="Listed sites are never optimized. Keeps pages intact; uses more RAM and CPU.">𝓲</span>
           <button id="no-add-site" type="button" class="small title-action">Add this site (TLD)</button>
         </div>
         <div class="row">
@@ -92,62 +92,62 @@
         <label class="toggle">
           <input type="checkbox" data-key="suspendBigTabsSooner">
           <span>Sleep big tabs sooner</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Sleep big tabs sooner" data-tip="Sleeps memory-heavy tabs earlier. Frees RAM sooner; big pages may reload more often.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Sleep big tabs sooner" data-tip="Sleeps memory-heavy tabs earlier. Frees RAM sooner; big pages may reload more often.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="discardPinnedTabs">
           <span>Also sleep pinned tabs</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Also sleep pinned tabs" data-tip="Lets pinned tabs sleep too. Frees more RAM; pinned pages may reload when reopened.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Also sleep pinned tabs" data-tip="Lets pinned tabs sleep too. Frees more RAM; pinned pages may reload when reopened.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="lighterBackgroundTabs">
           <span>Stretch long timers in background tabs</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Stretch long timers" data-tip="Slows long timers in hidden tabs. Uses less CPU; some background updates may lag.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Stretch long timers" data-tip="Slows long timers in hidden tabs. Uses less CPU; some background updates may lag.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="loadWhatYouSeeFirst">
           <span>Load what you see first</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Load what you see first" data-tip="Delays off-screen images and frames. Pages feel lighter; some content loads as you scroll.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Load what you see first" data-tip="Delays off-screen images and frames. Pages feel lighter; some content loads as you scroll.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="preloadOnHover">
           <span>Preload links on hover</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Preload links on hover" data-tip="Fetches a link before you click. Opens faster; uses extra data and may warm unwanted pages.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Preload links on hover" data-tip="Fetches a link before you click. Opens faster; uses extra data and may warm unwanted pages.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="dnsPrefetch">
           <span>DNS prefetch (outbound DNS, off by default)</span>
-          <span class="info" tabindex="0" role="img" aria-label="About DNS prefetch" data-tip="Resolves link domains early. Faster first visits; sends DNS lookups for links you may not open.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About DNS prefetch" data-tip="Resolves link domains early. Faster first visits; sends DNS lookups for links you may not open.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="safeMode">
           <span>Safe mode (auto-disable broken sites)</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Safe mode" data-tip="Pauses features on sites that break. Avoids broken pages; some tabs stay unoptimized.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Safe mode" data-tip="Pauses features on sites that break. Avoids broken pages; some tabs stay unoptimized.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="formProtection">
           <span>Protect unsaved form input</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Protect unsaved form input" data-tip="Keeps tabs with unsent form data awake. Prevents lost text; uses more RAM.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Protect unsaved form input" data-tip="Keeps tabs with unsent form data awake. Prevents lost text; uses more RAM.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="scrollRestore">
           <span>Restore scroll position</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Restore scroll position" data-tip="Returns to your old scroll spot after sleep. Easier reading; may jump on changing pages.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Restore scroll position" data-tip="Returns to your old scroll spot after sleep. Easier reading; may jump on changing pages.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="conflictDetect">
           <span>Detect other tab suspenders</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Detect other tab suspenders" data-tip="Looks for rival suspender add-ons. Avoids conflicts; adds a small page check.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Detect other tab suspenders" data-tip="Looks for rival suspender add-ons. Avoids conflicts; adds a small page check.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="cookieBannerRemoval">
           <span>Hide cookie banners</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Hide cookie banners" data-tip="Hides many cookie pop-ups. Cleaner pages; some consent choices may not register.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Hide cookie banners" data-tip="Hides many cookie pop-ups. Cleaner pages; some consent choices may not register.">𝓲</span>
         </label>
         <label class="toggle">
           <input type="checkbox" data-key="pageCleanup">
           <span>Remove page annoyances</span>
-          <span class="info" tabindex="0" role="img" aria-label="About Remove page annoyances" data-tip="Removes pop-ups and sticky clutter. Cleaner, lighter pages; may break some layouts.">i</span>
+          <span class="info" tabindex="0" role="img" aria-label="About Remove page annoyances" data-tip="Removes pop-ups and sticky clutter. Cleaner, lighter pages; may break some layouts.">𝓲</span>
         </label>
       </div>
 

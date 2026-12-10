@@ -162,13 +162,9 @@
     }
 
     function renderKeepLogs() {
-        const button = $('keep-logs');
-        if (!button) return;
-        const on = settings.keepLogs !== false;
-        button.textContent = on ? 'Yes' : 'No';
-        button.setAttribute('aria-checked', String(on));
-        button.classList.toggle('is-on', on);
-        button.classList.toggle('is-off', !on);
+        const input = $('keep-logs');
+        if (!input) return;
+        input.checked = settings.keepLogs === true;
     }
 
     function setSelectValue(select, value) {
@@ -424,8 +420,8 @@
                 void saveSettings({ [checkbox.dataset.key]: checkbox.checked });
             });
         }
-        $('keep-logs')?.addEventListener('click', () => {
-            void saveSettings({ keepLogs: settings.keepLogs === false });
+        $('keep-logs')?.addEventListener('change', (event) => {
+            void saveSettings({ keepLogs: event.target.checked === true });
         });
         $('purge')?.addEventListener('click', () => void purge());
         $('sleep-now')?.addEventListener('click', () => void sleepNow());

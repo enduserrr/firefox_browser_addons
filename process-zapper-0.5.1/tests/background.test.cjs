@@ -166,9 +166,9 @@ const baseSettings = {
     keepLogs: true,
 };
 
-test('background defaults include Keep Logs enabled', async () => {
+test('background defaults keep Keep Logs off (opt-in)', async () => {
     const browser = await boot({});
-    assert.equal(browser.storage.data.settings.keepLogs, true);
+    assert.equal(browser.storage.data.settings.keepLogs, false);
 });
 
 test('purge-now clears logs, sleeping sites, counters and the blocked list view', async () => {

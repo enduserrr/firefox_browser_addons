@@ -42,7 +42,7 @@
         exemptDomains: [],
         alwaysSleepDomains: [],
         discardPinnedTabs: true,
-        keepLogs: true,
+        keepLogs: false,
     });
 
     const DEFAULT_STATS = Object.freeze({

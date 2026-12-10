@@ -41,4 +41,24 @@ STATUS: done. Both buttons now sit in their section title rows, vertically
 centered and right-aligned. Palette: purge `#A71D31`, dark blue/Keep Logs/
 tooltips `#2C2B3C`, primary/accent `#1D839A`; primary text set to white for
 contrast. 25 unit tests pass; Firefox 161 E2E passes (layout, computed colors,
-behavior) with 0 failures. Committed on `main`; not pushed.
+behavior) with 0 failures. Committed as `59b5d48` on `main`; not pushed.
+
+## 2026-12-10 — Hermes-style dark restyle (NoSleepHermes)
+
+ENTRY: cosmetic restyle only. Keep Logs becomes an opt-in checkbox (default
+off). Purge logs shrinks to a small ghost destructive button. All (i) glyphs
+become white 𝓲. Repaint the popup with the Nous Research Hermes palette
+(klein blue `#0000f2`, chartreuse `#f2f200`, paper `#f2f2f2`, cold-blue dark
+surfaces from the nousresearch.com brand tokens) with Oswald/Mona Sans type
+stacks; apply UX contrast and affordance basics. No layout restructure.
+
+STATUS: done as v0.5.1 (directory renamed to match). Palette and type taken
+from live nousresearch.com brand CSS vars (klein `#0000f2`, accent `#f2f200`,
+paper `#f2f2f2`, grey `#616191`, dark surfaces = klein mixed into black:
+bg `#000030`, card `#000049`, blue borders; muted fg `#9191a4` ≈ paper 60%
+over surface for small-text contrast). Purge is now a small ghost button
+(flex none, 11px, red border/ink, fills on hover). Opt-in default is a
+behavior note, not just cosmetic: keepLogs now defaults to false; stored
+settings are untouched. 25 unit tests + Firefox 161 E2E (55 checks, layout,
+computed colors, checkbox persistence, glyph) all pass; web-ext lint 0 errors;
+no-outbound audit PASS; screenshot pixel-verified (𝓲 renders, no tofu).

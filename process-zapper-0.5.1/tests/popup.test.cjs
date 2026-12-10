@@ -28,7 +28,7 @@ function makeBrowser(seed = {}) {
             exemptDomains: [],
             alwaysSleepDomains: [],
             discardPinnedTabs: true,
-            keepLogs: true,
+            keepLogs: false,
             ...(seed.settings || {}),
         },
         tab_state: seed.tab_state || {},
@@ -123,30 +123,31 @@ function setValue(document, id, value) {
     el.value = value;
 }
 
-test('popup renders Process Zapper, Keep Logs and the dark-red purge button', async () => {
+test('popup renders Process Zapper with Keep Logs as an opt-in checkbox', async () => {
     const { document } = await mount();
     assert.match(document.querySelector('h1').textContent, /Process Zapper/);
     const keep = document.getElementById('keep-logs');
-    assert.equal(keep.textContent.trim(), 'Yes');
-    assert.equal(keep.getAttribute('aria-checked'), 'true');
+    assert.equal(keep.tagName.toLowerCase(), 'input');
+    assert.equal(keep.type, 'checkbox');
+    assert.equal(keep.checked, false);
+    assert.equal(keep.parentElement.tagName.toLowerCase(), 'label');
+    assert.match(keep.parentElement.textContent, /Keep Logs/);
     const purge = document.getElementById('purge');
     assert.equal(purge.textContent.trim(), 'Purge logs');
     assert.ok(purge.classList.contains('purge'));
 });
 
-test('Keep Logs toggles Yes/No and persists the setting', async () => {
+test('Keep Logs checkbox opt-in toggling persists the setting', async () => {
     const { document, browser } = await mount();
-    click(document, 'keep-logs');
+    const keep = document.getElementById('keep-logs');
+    keep.checked = true;
+    keep.dispatchEvent(new window.Event('change', { bubbles: true }));
     for (let i = 0; i < 4; i++) await new Promise((resolve) => setImmediate(resolve));
-    let keep = document.getElementById('keep-logs');
-    assert.equal(keep.textContent.trim(), 'No');
-    assert.equal(keep.getAttribute('aria-checked'), 'false');
-    assert.equal(browser.data.settings.keepLogs, false);
-    click(document, 'keep-logs');
-    for (let i = 0; i < 4; i++) await new Promise((resolve) => setImmediate(resolve));
-    keep = document.getElementById('keep-logs');
-    assert.equal(keep.textContent.trim(), 'Yes');
     assert.equal(browser.data.settings.keepLogs, true);
+    keep.checked = false;
+    keep.dispatchEvent(new window.Event('change', { bubbles: true }));
+    for (let i = 0; i < 4; i++) await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(browser.data.settings.keepLogs, false);
 });
 
 test('both sleep lists have titles, info tooltips, add controls and remove-all', async () => {
@@ -162,6 +163,7 @@ test('both sleep lists have titles, info tooltips, add controls and remove-all',
         const info = document.querySelector(`#${prefix}-sleep .info`);
         assert.ok(info, `missing info icon for ${prefix}`);
         assert.ok(info.getAttribute('data-tip').length <= 100);
+        assert.equal(info.textContent.trim(), '𝓲');
     }
     assert.match(document.getElementById('yes-sleep').textContent, /Yes Sleep/);
     assert.match(document.getElementById('no-sleep').textContent, /No Sleep/);
@@ -256,16 +258,25 @@ test('every settings toggle has an info icon with a concise tooltip', async () =
         assert.ok(info, `missing info icon in ${toggle.textContent.trim()}`);
         const tip = info.getAttribute('data-tip');
         assert.ok(tip && tip.length <= 100, `bad tooltip in ${toggle.textContent.trim()}`);
+        assert.equal(info.textContent.trim(), '𝓲', `wrong glyph in ${toggle.textContent.trim()}`);
     }
 });
 
-test('popup CSS uses the requested palette', () => {
+test('popup CSS uses the Nous Hermes dark palette and a small purge button', () => {
     const css = fs.readFileSync(path.join(ROOT, 'assets', 'popup.css'), 'utf8');
-    assert.match(css, /--purge:\s*#A71D31/i);
-    assert.match(css, /--deep:\s*#2C2B3C/i);
-    assert.match(css, /--keep-on:\s*#2C2B3C/i);
-    assert.match(css, /--cyan:\s*#1D839A/i);
-    assert.doesNotMatch(css, /#780606/i);
-    assert.doesNotMatch(css, /#03045[eE]/);
-    assert.doesNotMatch(css, /#00b4d8/i);
+    assert.match(css, /color-scheme:\s*dark/);
+    assert.match(css, /--klein:\s*#0000f2/i);
+    assert.match(css, /--accent:\s*#f2f200/i);
+    assert.match(css, /--paper:\s*#f2f2f2/i);
+    assert.match(css, /--bg:\s*#000030/i);
+    assert.match(css, /--card:\s*#000049/i);
+    assert.match(css, /--purge:\s*#a71d31/i);
+    assert.match(css, /Oswald/);
+    assert.match(css, /Mona Sans/);
+    const purgeBlock = css.match(/button\.purge\s*{[^}]*/);
+    assert.ok(purgeBlock, 'missing button.purge rule');
+    assert.match(purgeBlock[0], /flex:\s*none/);
+    for (const gone of ['#03045e', '#03045E', '#0077b6', '#00b4d8', '#90e0ef', '#caf0f8', '#1D839A', '#2C2B3C', '#ACACAC', '#780606']) {
+        assert.ok(!css.includes(gone), `stale color ${gone}`);
+    }
 });

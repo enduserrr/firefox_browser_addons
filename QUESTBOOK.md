@@ -3,7 +3,7 @@
 Built Firefox add-ons, kept together because each is small and they share one repo.
 
 Extension logs:
-- [Process Zapper](process-zapper-0.5.0/QUESTBOOK.md)
+- [Process Zapper](process-zapper-0.5.1/QUESTBOOK.md)
 - [Dusk](dusk-1.3.0-firefox/QUESTBOOK.md)
 
 Original development sessions are referenced, not imported: they ran in different
